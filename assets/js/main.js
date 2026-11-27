@@ -1,4 +1,3 @@
-/* STILLWOOD — shared site behaviour */
 (function () {
   'use strict';
 
@@ -6,9 +5,6 @@
   const byId = (id) => products.find((p) => p.id === id);
   const formatPrice = (n) => '€' + n.toLocaleString('en-US');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- Cart (persisted in localStorage) ---------- */
-
   const CART_KEY = 'stillwood-cart';
 
   function readCart() {
@@ -22,7 +18,9 @@
   }
 
   function writeCart(cart) {
-    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { /* storage unavailable */ }
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    } catch (e) {}
     updateCartCount();
   }
 
@@ -50,14 +48,14 @@
   }
 
   function updateCartCount() {
-    const entries = cartEntries();
-    const total = entries.reduce((sum, e) => sum + e.qty, 0);
-    document.querySelectorAll('[data-cart-count]').forEach((el) => { el.textContent = String(total); });
+    const total = cartEntries().reduce((sum, e) => sum + e.qty, 0);
+    document.querySelectorAll('[data-cart-count]').forEach((el) => {
+      el.textContent = String(total);
+    });
   }
 
-  /* ---------- Small toast ---------- */
-
   let toastTimer;
+
   function showToast(message) {
     let toast = document.querySelector('.toast');
     if (!toast) {
@@ -72,8 +70,6 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
   }
-
-  /* ---------- Navigation ---------- */
 
   function initNav() {
     const toggle = document.querySelector('.nav-toggle');
@@ -93,11 +89,13 @@
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
 
-    nav.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    nav.addEventListener('click', (e) => {
+      if (e.target.closest('a')) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
   }
-
-  /* ---------- Scroll reveals ---------- */
 
   function initReveals() {
     const items = document.querySelectorAll('.reveal');
@@ -106,6 +104,7 @@
       items.forEach((el) => el.classList.add('is-visible'));
       return;
     }
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -114,14 +113,13 @@
         }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
     items.forEach((el) => {
       if (el.dataset.revealBound) return;
       el.dataset.revealBound = 'true';
       observer.observe(el);
     });
   }
-
-  /* ---------- Card markup ---------- */
 
   function productCard(product, index, featured) {
     const no = String(index + 1).padStart(2, '0');
@@ -143,15 +141,14 @@
   function renderFeatured() {
     const grid = document.querySelector('[data-featured-grid]');
     if (!grid) return;
+
     const ids = ['harlow', 'ledger', 'arc'];
     grid.innerHTML = ids
-      .map((id, i) => byId(id))
+      .map((id) => byId(id))
       .filter(Boolean)
-      .map((p, i) => productCard(p, i, true))
+      .map((product, index) => productCard(product, index, true))
       .join('');
   }
-
-  /* ---------- Catalogue ---------- */
 
   function initCatalog() {
     const grid = document.querySelector('[data-catalog-grid]');
@@ -164,15 +161,15 @@
 
     function render() {
       const term = (search ? search.value : '').trim().toLowerCase();
-      const matches = products.filter((p) => {
-        const inCategory = activeFilter === 'All' || p.category === activeFilter;
-        const inSearch = !term || (p.name + ' ' + p.category + ' ' + p.materials + ' ' + p.blurb).toLowerCase().includes(term);
-        return inCategory && inSearch;
+      const matches = products.filter((product) => {
+        const inCategory = activeFilter === 'All' || product.category === activeFilter;
+        const haystack = (product.name + ' ' + product.category + ' ' + product.materials + ' ' + product.blurb).toLowerCase();
+        return inCategory && (!term || haystack.includes(term));
       });
 
       count.textContent = `Showing ${matches.length} ${matches.length === 1 ? 'piece' : 'pieces'}`;
       grid.innerHTML = matches.length
-        ? matches.map((p, i) => productCard(p, i, false)).join('')
+        ? matches.map((product, index) => productCard(product, index, false)).join('')
         : `<div class="catalog-empty"><h3>No pieces match that search.</h3><p>Try a material, a category, or clear the search box.</p></div>`;
       initReveals();
     }
@@ -193,8 +190,6 @@
 
     render();
   }
-
-  /* ---------- Basket ---------- */
 
   function renderCart() {
     const list = document.querySelector('[data-cart-list]');
@@ -248,7 +243,10 @@
 
     list.addEventListener('click', (e) => {
       const qty = e.target.closest('[data-qty]');
-      if (qty) { setQty(qty.dataset.qty, Number(qty.dataset.delta)); return; }
+      if (qty) {
+        setQty(qty.dataset.qty, Number(qty.dataset.delta));
+        return;
+      }
       const remove = e.target.closest('[data-remove]');
       if (remove) {
         const cart = readCart();
@@ -258,8 +256,6 @@
       }
     });
   }
-
-  /* ---------- Forms ---------- */
 
   function initForms() {
     const newsletter = document.querySelector('[data-newsletter]');
@@ -306,14 +302,18 @@
     }
   }
 
-  /* ---------- Init ---------- */
+  function init() {
+    document.querySelectorAll('[data-year]').forEach((el) => {
+      el.textContent = String(new Date().getFullYear());
+    });
+    initNav();
+    renderFeatured();
+    initCatalog();
+    initCart();
+    initForms();
+    initReveals();
+    updateCartCount();
+  }
 
-  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
-  initNav();
-  renderFeatured();
-  initCatalog();
-  initCart();
-  initForms();
-  initReveals();
-  updateCartCount();
+  init();
 })();

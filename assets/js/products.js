@@ -1,6 +1,3 @@
-/* STILLWOOD catalogue data.
-   Each product carries its own annotated "object study" drawing. */
-
 (function () {
   'use strict';
 

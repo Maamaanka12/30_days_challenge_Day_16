@@ -1,12 +1,6 @@
-/* ============================================================
-   STILLWOOD — Home Furniture
-   Design tokens & global styles
-   ============================================================ */
-
 @import url('fonts.css');
 
 :root {
-  /* Palette */
   --ink: #16231e;
   --ink-soft: #22342c;
   --paper: #f4f0e6;
@@ -17,12 +11,10 @@
   --line: rgba(244, 240, 230, 0.16);
   --line-dark: rgba(22, 35, 30, 0.16);
 
-  /* Type */
   --display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
   --body: 'Instrument Sans', 'Segoe UI', sans-serif;
   --mono: 'DM Mono', 'Consolas', monospace;
 
-  /* Rhythm */
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --section-y: clamp(5rem, 11vw, 9rem);
   --radius: 4px;
@@ -91,8 +83,6 @@ p:last-child { margin-bottom: 0; }
 }
 .skip-link:focus { top: 1rem; }
 
-/* ---------- Shared layout helpers ---------- */
-
 .wrap {
   width: 100%;
   max-width: 1440px;
@@ -152,8 +142,6 @@ p:last-child { margin-bottom: 0; }
 }
 .section--paper .lede { color: #585f57; }
 
-/* ---------- Buttons ---------- */
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -199,8 +187,6 @@ p:last-child { margin-bottom: 0; }
   color: inherit;
 }
 .text-link:hover { color: var(--amber); }
-
-/* ---------- Header ---------- */
 
 .site-header {
   position: sticky;
@@ -319,8 +305,6 @@ p:last-child { margin-bottom: 0; }
 .nav-toggle[aria-expanded='true'] span::before { top: 0; transform: rotate(45deg); }
 .nav-toggle[aria-expanded='true'] span::after { top: 0; transform: rotate(-45deg); }
 
-/* ---------- Hero ---------- */
-
 .hero {
   position: relative;
   overflow: hidden;
@@ -412,8 +396,6 @@ p:last-child { margin-bottom: 0; }
   color: var(--sage);
 }
 
-/* ---------- Marquee ---------- */
-
 .marquee {
   overflow: hidden;
   border-block: 1px solid var(--line);
@@ -442,8 +424,6 @@ p:last-child { margin-bottom: 0; }
 }
 .marquee b { color: var(--amber); font-weight: 400; }
 @keyframes slide { to { transform: translateX(-50%); } }
-
-/* ---------- Object study cards ---------- */
 
 .object-grid {
   display: grid;
@@ -511,7 +491,6 @@ p:last-child { margin-bottom: 0; }
 .object-card__foot .arrow { font-size: 1.1rem; transition: transform 0.3s var(--ease); }
 .object-card:hover .arrow { transform: translateX(5px); }
 
-/* Dark variant used on ink backgrounds */
 .object-card--dark {
   background: rgba(244, 240, 230, 0.04);
   border-color: var(--line);
@@ -523,8 +502,6 @@ p:last-child { margin-bottom: 0; }
 .object-card--dark .object-card__stage { color: var(--paper); }
 .object-card--dark .object-card__note { color: var(--sage); }
 .object-card--dark .object-card__foot { border-color: var(--line); }
-
-/* ---------- Split feature ---------- */
 
 .split {
   display: grid;
@@ -583,8 +560,6 @@ p:last-child { margin-bottom: 0; }
 .step p { color: var(--sage); font-size: 0.95rem; }
 .section--paper .step p { color: #5c645c; }
 
-/* ---------- Quote ---------- */
-
 .quote {
   max-width: 1000px;
   margin-inline: auto;
@@ -608,8 +583,6 @@ p:last-child { margin-bottom: 0; }
   text-transform: uppercase;
   color: var(--sage);
 }
-
-/* ---------- CTA + forms ---------- */
 
 .cta-band {
   display: grid;
@@ -669,8 +642,6 @@ p:last-child { margin-bottom: 0; }
 }
 .form-msg[data-state='error'] { color: #e98a6a; }
 
-/* ---------- Page intro ---------- */
-
 .page-intro {
   padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4rem);
   border-bottom: 1px solid var(--line);
@@ -681,8 +652,6 @@ p:last-child { margin-bottom: 0; }
 .page-intro p { max-width: 58ch; color: var(--sage); font-size: clamp(1.05rem, 1.7vw, 1.3rem); }
 .page-light .page-intro { border-color: var(--line-dark); }
 .page-light .page-intro p { color: #5c645c; }
-
-/* ---------- Values / timeline ---------- */
 
 .value-grid {
   display: grid;
@@ -718,8 +687,6 @@ p:last-child { margin-bottom: 0; }
 }
 .timeline__row h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
 .timeline__row p { color: var(--sage); max-width: 60ch; font-size: 0.95rem; }
-
-/* ---------- Catalog / filters ---------- */
 
 .catalog-bar {
   display: flex;
@@ -807,8 +774,6 @@ p:last-child { margin-bottom: 0; }
   border-bottom: 1px solid var(--amber);
 }
 .add-btn:hover { color: var(--walnut); }
-
-/* ---------- Shop / basket ---------- */
 
 .shop-layout {
   display: grid;
@@ -928,8 +893,6 @@ p:last-child { margin-bottom: 0; }
 .cart-empty h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
 .cart-empty p { color: var(--sage); margin-bottom: 2rem; }
 
-/* ---------- Footer ---------- */
-
 .site-footer {
   border-top: 1px solid var(--line);
   background: var(--ink);
@@ -974,8 +937,6 @@ p:last-child { margin-bottom: 0; }
   color: var(--sage);
 }
 
-/* ---------- Toast ---------- */
-
 .toast {
   position: fixed;
   left: 50%;
@@ -997,8 +958,6 @@ p:last-child { margin-bottom: 0; }
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
-/* ---------- Reveal animation ---------- */
-
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -1006,7 +965,16 @@ p:last-child { margin-bottom: 0; }
 }
 .reveal.is-visible { opacity: 1; transform: none; }
 
-/* ---------- Responsive ---------- */
+.mt-sm { margin-top: 1rem; }
+.mt-md { margin-top: 1.2rem; }
+.mt-lg { margin-top: 1.5rem; }
+.mt-xl { margin-top: 1.8rem; }
+.mt-2xl { margin-top: 2rem; }
+.mt-3xl { margin-top: 2.5rem; }
+.mb-sm { margin-bottom: 1rem; }
+.mb-md { margin-bottom: 1.25rem; }
+.center { text-align: center; }
+.text-muted { color: #585f57; }
 
 @media (max-width: 1000px) {
   .hero .wrap,
